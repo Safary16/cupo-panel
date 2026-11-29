@@ -18,59 +18,40 @@ h1{font-size:1.3rem;margin-bottom:2px}
 table{width:100%;border-collapse:collapse;font-size:.86rem}
 td,th{padding:7px 6px;text-align:left;border-bottom:1px solid #2a2547}
 th{color:var(--mut);font-weight:600}
-.track-outer{position:relative}
-.dog{position:absolute;right:-14px;top:-58px;width:130px;height:65px}
-/* animación del galgo */
-@keyframes run{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes runlegs{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
-@keyframes idle{0%,100%{transform:translateY(0)}}
-.anim-run{animation:run .5s infinite}
-.anim-run .leg1,.anim-run .leg3{animation:runlegs .25s infinite}
-.anim-run .leg2,.anim-run .leg4{animation:runlegs .25s infinite reverse}
-.anim-walk{animation:walk .9s infinite}
-.anim-idle .tail{animation:none}
-.dog .tail{transform-origin:28px 36px}
-.anim-run .tail{animation:runlegs .4s infinite}
-.foot{color:var(--mut);font-size:.75rem;margin-top:8px}
+.track-outer{}
+.dog{width:200px;height:100px;margin:0 auto 6px auto;display:block}
+/* el perro emoji */
+.dog-emoji{display:block;font-size:6rem;line-height:1;margin:0 auto 8px auto;text-align:center}
+@keyframes dogrun{0%,100%{transform:translateX(-30px) scale(1)}50%{transform:translateX(30px) scale(1.05)}}
+@keyframes dogwalk{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
+@keyframes dogsad{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.dog-run{animation:dogrun 1.1s ease-in-out infinite}
+.dog-walk{animation:dogwalk 2.2s ease-in-out infinite}
+.dog-sad{animation:dogsad 3s ease-in-out infinite;opacity:.6;filter:grayscale(90%)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <h1>🐕 Cupo freeinference</h1>
 <div class="sub">Ventana 2026-11-28 21:00 → 2026-11-29 21:00 · safary15 · OpenClaw</div>
 <div class="card track-outer">
-  <svg class="dog" viewBox="0 0 120 60" style="--rot:6deg">
-  <g class="dog-body anim-idle">
-    <ellipse cx="55" cy="38" rx="26" ry="9" fill="#c8a15a" transform="rotate(6 55 38)"/>
-    <ellipse cx="80" cy="34" rx="10" ry="7" fill="#c8a15a" transform="rotate(6 80 34)"/>
-    <rect x="84" y="26" width="9" height="9" rx="4" fill="#c8a15a"/>
-    <polygon points="88,26 92,20 94,27" fill="#a97f3f"/>
-    <circle cx="88" cy="31" r="1.6" fill="#222"/>
-    <path d="M 47 33 q 4 -3 8 0" stroke="#222" stroke-width="1" fill="none" stroke-linecap="round"/>
-    <rect x="30" y="30" width="3.2" height="12" rx="1.6" fill="#b58b4a" class="leg1"/>
-    <rect x="44" y="30" width="3.2" height="12" rx="1.6" fill="#b58b4a" class="leg2"/>
-    <rect x="66" y="30" width="3.2" height="12" rx="1.6" fill="#b58b4a" class="leg3"/>
-    <rect x="76" y="30" width="3.2" height="12" rx="1.6" fill="#b58b4a" class="leg4"/>
-    <path d="M 28 36 q -8 4 -12 2" stroke="#c8a15a" stroke-width="3" fill="none" stroke-linecap="round" class="tail"/>
-  </g>
-</svg>
-  <div class="big">16.9%</div>
-  <div class="track"><div class="fill" style="width:16.9%"></div></div>
+  <span class="dog-emoji dog-sad" aria-label="perro">🐕</span>
+  <div class="big" style="text-align:center">17.6%</div>
+  <div class="track"><div class="fill" style="width:17.6%"></div></div>
   <div class="grid">
-    <div><div class="k">USD usados</div><div class="v">$13.53 / $80</div></div>
-    <div><div class="k">Proyección ventana</div><div class="v">$13.95</div></div>
-    <div><div class="k">Tokens freeinference</div><div class="v">302M</div></div>
+    <div><div class="k">USD usados</div><div class="v">$14.05 / $80</div></div>
+    <div><div class="k">Proyección ventana</div><div class="v">$14.44</div></div>
+    <div><div class="k">Tokens freeinference</div><div class="v">311M</div></div>
     <div><div class="k">Concurrencia máx</div><div class="v">2/2</div></div>
   </div>
   <div class="foot">Cupo sin usar — hay margen para batch nocturno.</div>
 </div>
 <div class="card"><div class="k">USD por agente</div>
-  <table><tr><th>Agente</th><th>USD ventana</th></tr><tr><td>main</td><td>$12.75</td></tr><tr><td>profesional</td><td>$0.47</td></tr><tr><td>consulta-bot</td><td>$0.30</td></tr></table></div>
+  <table><tr><th>Agente</th><th>USD ventana</th></tr><tr><td>main</td><td>$12.76</td></tr><tr><td>profesional</td><td>$0.98</td></tr><tr><td>consulta-bot</td><td>$0.30</td></tr></table></div>
 <div class="card"><div class="k">Por modelo (freeinference)</div>
   <table><tr><th>Modelo</th><th>Llamadas</th><th>USD</th><th>Tokens (cache-read)</th></tr>
-  <tr><td>glm-5.3-flash</td><td>467</td><td>$10.98</td><td>166M</td></tr><tr><td>deepseek-v4-flash</td><td>317</td><td>$2.55</td><td>133M</td></tr></table></div>
+  <tr><td>glm-5.3-flash</td><td>500</td><td>$11.49</td><td>174M</td></tr><tr><td>deepseek-v4-flash</td><td>320</td><td>$2.56</td><td>133M</td></tr></table></div>
 <div class="card"><div class="k">Llamadas por proveedor</div>
-  <table><tr><th>Proveedor</th><th>Llamadas</th></tr><tr><td>claude-cli</td><td>39</td></tr><tr><td>freeinference</td><td>784</td></tr><tr><td>academiccloud</td><td>420</td></tr></table></div>
+  <table><tr><th>Proveedor</th><th>Llamadas</th></tr><tr><td>claude-cli</td><td>39</td></tr><tr><td>freeinference</td><td>820</td></tr><tr><td>academiccloud</td><td>420</td></tr></table></div>
 <div class="card"><div class="k">Historial (últimas ventanas)</div>
   <table><tr><th>Ventana</th><th>USD</th><th>% cupo</th><th>Tokens</th></tr><tr><td>2026-11-28 21:00</td><td>$2.85</td><td>3.6%</td><td>53M</td></tr></table></div>
-<div class="foot">Actualizado: 29-11-2026 20:16 (Chile) · sin datos de contactos ni nombres (público) · generador: ~/bin/gen_cupo_panel.py</div>
+<div class="foot">Actualizado: 29-11-2026 20:21 (Chile) · sin datos de contactos ni nombres (público) · generador: ~/bin/gen_cupo_panel.py</div>
 </body></html>
